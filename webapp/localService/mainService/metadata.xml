@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+        <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="EmployeeService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Departments" EntityType="EmployeeService.Departments">
+                    <NavigationPropertyBinding Path="employees" Target="Employee"/>
+                </EntitySet>
+                <EntitySet Name="Skills" EntityType="EmployeeService.Skills"/>
+                <EntitySet Name="Profile" EntityType="EmployeeService.Profile">
+                    <NavigationPropertyBinding Path="employee" Target="Employee"/>
+                </EntitySet>
+                <EntitySet Name="Projects" EntityType="EmployeeService.Projects">
+                    <NavigationPropertyBinding Path="employee" Target="Employee"/>
+                </EntitySet>
+                <EntitySet Name="Employee" EntityType="EmployeeService.Employee">
+                    <NavigationPropertyBinding Path="profileDetail" Target="Profile"/>
+                    <NavigationPropertyBinding Path="department" Target="Departments"/>
+                    <NavigationPropertyBinding Path="projects" Target="Projects"/>
+                </EntitySet>
+                <EntitySet Name="EmployeeProjects" EntityType="EmployeeService.EmployeeProjects">
+                    <NavigationPropertyBinding Path="employee" Target="Employee"/>
+                </EntitySet>
+                <FunctionImport Name="searchEmployees" Function="EmployeeService.searchEmployees"/>
+                <FunctionImport Name="getPermanentEmployees" Function="EmployeeService.getPermanentEmployees"/>
+                <ActionImport Name="deactivateEmployees" Action="EmployeeService.deactivateEmployees"/>
+                <FunctionImport Name="getEmployeesBySalary" Function="EmployeeService.getEmployeesBySalary"/>
+                <FunctionImport Name="employeesPerDepartment" Function="EmployeeService.employeesPerDepartment"/>
+                <FunctionImport Name="employeeWithDepartment" Function="EmployeeService.employeeWithDepartment"/>
+                <FunctionImport Name="employeesWithProjects" Function="EmployeeService.employeesWithProjects"/>
+                <FunctionImport Name="activeProjects" Function="EmployeeService.activeProjects"/>
+                <FunctionImport Name="employeesAndProjectsFullJoin" Function="EmployeeService.employeesAndProjectsFullJoin"/>
+            </EntityContainer>
+            <EntityType Name="Departments">
+                <Key>
+                    <PropertyRef Name="deptId"/>
+                </Key>
+                <Property Name="deptId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="50"/>
+                <Property Name="location" Type="Edm.String" MaxLength="50"/>
+                <NavigationProperty Name="employees" Type="Collection(EmployeeService.Employee)" Partner="department"/>
+            </EntityType>
+            <EntityType Name="Skills">
+                <Key>
+                    <PropertyRef Name="skillId"/>
+                </Key>
+                <Property Name="skillId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="Profile">
+                <Key>
+                    <PropertyRef Name="employee_employeeId"/>
+                </Key>
+                <NavigationProperty Name="employee" Type="EmployeeService.Employee" Partner="profileDetail">
+                    <ReferentialConstraint Property="employee_employeeId" ReferencedProperty="employeeId"/>
+                </NavigationProperty>
+                <Property Name="employee_employeeId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="bio" Type="Edm.String" MaxLength="200"/>
+                <Property Name="linkedinUrl" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="Projects">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="employee" Type="EmployeeService.Employee" Partner="projects">
+                    <ReferentialConstraint Property="employee_employeeId" ReferencedProperty="employeeId"/>
+                </NavigationProperty>
+                <Property Name="employee_employeeId" Type="Edm.Guid"/>
+                <Property Name="projectName" Type="Edm.String" MaxLength="50"/>
+                <Property Name="startDate" Type="Edm.Date"/>
+                <Property Name="endDate" Type="Edm.Date"/>
+            </EntityType>
+            <EntityType Name="Employee">
+                <Key>
+                    <PropertyRef Name="employeeId"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="status" Type="Edm.String" DefaultValue="INACTIVE"/>
+                <Property Name="employeeId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name_firstName" Type="Edm.String" MaxLength="20"/>
+                <Property Name="name_lastName" Type="Edm.String" MaxLength="20"/>
+                <Property Name="dob" Type="Edm.Date"/>
+                <Property Name="age" Type="Edm.Int32"/>
+                <Property Name="phoneNumber" Type="Edm.Int64"/>
+                <Property Name="isPermanent" Type="Edm.Boolean"/>
+                <Property Name="salary" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="joiningDate" Type="Edm.Date"/>
+                <Property Name="profilePhoto" Type="Edm.Binary"/>
+                <Property Name="address_City" Type="Edm.String" MaxLength="30"/>
+                <Property Name="address_State" Type="Edm.String" MaxLength="30"/>
+                <Property Name="address_ZipCode" Type="Edm.Int64"/>
+                <NavigationProperty Name="profileDetail" Type="EmployeeService.Profile" Partner="employee">
+                    <OnDelete Action="Cascade"/>
+                    <ReferentialConstraint Property="employeeId" ReferencedProperty="employee_employeeId"/>
+                </NavigationProperty>
+                <NavigationProperty Name="department" Type="EmployeeService.Departments" Partner="employees">
+                    <ReferentialConstraint Property="department_deptId" ReferencedProperty="deptId"/>
+                </NavigationProperty>
+                <Property Name="department_deptId" Type="Edm.Guid"/>
+                <Property Name="type" Type="Edm.String"/>
+                <NavigationProperty Name="projects" Type="Collection(EmployeeService.Projects)" Partner="employee">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="EmployeeProjects">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="employee" Type="EmployeeService.Employee">
+                    <ReferentialConstraint Property="employee_employeeId" ReferencedProperty="employeeId"/>
+                </NavigationProperty>
+                <Property Name="employee_employeeId" Type="Edm.Guid"/>
+                <Property Name="projectName" Type="Edm.String" MaxLength="50"/>
+                <Property Name="startDate" Type="Edm.Date"/>
+                <Property Name="endDate" Type="Edm.Date"/>
+            </EntityType>
+            <ComplexType Name="EmployeeSearchResult">
+                <Property Name="employeeId" Type="Edm.Guid"/>
+                <Property Name="name" Type="Edm.String"/>
+                <Property Name="salary" Type="Edm.Decimal" Scale="variable"/>
+            </ComplexType>
+            <ComplexType Name="DeptEmployeeCount">
+                <Property Name="deptId" Type="Edm.Guid"/>
+                <Property Name="totalEmployees" Type="Edm.Int32"/>
+            </ComplexType>
+            <ComplexType Name="empWithDept">
+                <Property Name="empId" Type="Edm.Guid"/>
+                <Property Name="name" Type="Edm.String"/>
+                <Property Name="department" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="empProjectInfo">
+                <Property Name="employeeId" Type="Edm.Guid"/>
+                <Property Name="name" Type="Edm.String"/>
+                <Property Name="projectName" Type="Edm.String"/>
+                <Property Name="status" Type="EmployeeService.Status"/>
+            </ComplexType>
+            <ComplexType Name="activeProjectInfo">
+                <Property Name="projectName" Type="Edm.String"/>
+                <Property Name="startDate" Type="Edm.Date"/>
+                <Property Name="employeeName" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="FullJoinResult">
+                <Property Name="employeeId" Type="Edm.Guid"/>
+                <Property Name="name" Type="Edm.String"/>
+                <Property Name="projectName" Type="Edm.String"/>
+            </ComplexType>
+            <TypeDefinition Name="Status" UnderlyingType="Edm.String"/>
+            <Function Name="getTotalProjects" IsBound="true" IsComposable="false">
+                <Parameter Name="in" Type="EmployeeService.Employee"/>
+                <ReturnType Type="Edm.Int32"/>
+            </Function>
+            <Action Name="endProject" IsBound="true">
+                <Parameter Name="in" Type="EmployeeService.EmployeeProjects"/>
+                <ReturnType Type="Edm.Boolean"/>
+            </Action>
+            <Function Name="searchEmployees" IsBound="false" IsComposable="false">
+                <Parameter Name="query" Type="Edm.String"/>
+                <ReturnType Type="Collection(EmployeeService.EmployeeSearchResult)" Nullable="true"/>
+            </Function>
+            <Function Name="getPermanentEmployees" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(Edm.String)" Nullable="true"/>
+            </Function>
+            <Action Name="deactivateEmployees" IsBound="false"/>
+            <Function Name="getEmployeesBySalary" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.EmployeeSearchResult)" Nullable="true"/>
+            </Function>
+            <Function Name="employeesPerDepartment" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.DeptEmployeeCount)" Nullable="true"/>
+            </Function>
+            <Function Name="employeeWithDepartment" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.empWithDept)" Nullable="true"/>
+            </Function>
+            <Function Name="employeesWithProjects" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.empProjectInfo)" Nullable="true"/>
+            </Function>
+            <Function Name="activeProjects" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.activeProjectInfo)" Nullable="true"/>
+            </Function>
+            <Function Name="employeesAndProjectsFullJoin" IsBound="false" IsComposable="false">
+                <ReturnType Type="Collection(EmployeeService.FullJoinResult)" Nullable="true"/>
+            </Function>
+            <Annotations Target="EmployeeService.Departments/deptId">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Departments/name">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Skills/skillId">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Skills/name">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Projects/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.searchEmployees(Edm.String)/query">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="ACTIVE"/>
+                            <PropertyValue Property="Value" String="ACTIVE"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="INACTIVE"/>
+                            <PropertyValue Property="Value" String="INACTIVE"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="TERMINATED"/>
+                            <PropertyValue Property="Value" String="TERMINATED"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/employeeId">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/salary">
+                <Annotation Term="Validation.Minimum" Int="1000">
+                    <Annotation Term="Validation.Exclusive" Bool="true"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/address_ZipCode">
+                <Annotation Term="Validation.Minimum" Int="100000"/>
+                <Annotation Term="Validation.Maximum" Int="999999"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Employee/type">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.EmployeeProjects/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EmployeeService.Status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="ONGOING"/>
+                            <PropertyValue Property="Value" String="ONGOING"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="COMPLETED"/>
+                            <PropertyValue Property="Value" String="COMPLETED"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EmployeeService.empProjectInfo/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="ONGOING"/>
+                            <PropertyValue Property="Value" String="ONGOING"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="COMPLETED"/>
+                            <PropertyValue Property="Value" String="COMPLETED"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

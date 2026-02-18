@@ -1,0 +1,39 @@
+<mvc:View controllerName="fullstackproject1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="Employees">
+        <Table items="{/Employee}"
+               itemPress="onItemPress"
+               width="95%"
+               class="sapUiMediumMarginBegin sapUiLargeMarginTop" >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <ToolbarSpacer/>
+                    <Title text="Employee List" titleStyle="H4"/>
+                    <ToolbarSpacer/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+             <columns>
+                <Column><Text text="Emp Id"/></Column>
+                <Column><Text text="Name"/></Column>
+                <Column><Text text="Department"/></Column>
+                <Column><Text text="Salary"/></Column>
+                <Column><Text text="Status"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem type="Active">
+                <cells>
+                    <Text text="{employeeId}"/>
+                    <Text text="{= ${name_firstName} + ' ' + ${name_lastName}}"/>
+                    <Text text="{department/name}"/>
+                    <Text text="{salary}"/>
+                    <ObjectStatus text="{status}" state="{= ${status} === 'ACTIVE' ? 'Success' : 
+                                                            ${status} === 'INACTIVE' ? 'Warning' : 'Error'}" />
+                </cells>
+                </ColumnListItem>
+            </items>
+         </Table>
+    </Page>
+</mvc:View>

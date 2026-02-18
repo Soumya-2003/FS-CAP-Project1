@@ -1,0 +1,77 @@
+<core:FragmentDefinition 
+    xmlns:core="sap.ui.core" 
+    xmlns="sap.m" 
+    xmlns:l="sap.ui.layout" 
+    xmlns:f="sap.ui.layout.form"
+    >
+
+    <Dialog contentWidth="1000px"
+            draggable="true"
+            resizable="true">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="Employee Details" />
+                </contentLeft>
+                <contentRight>
+                    <Button id="editBtn" text="Edit" press="onEditPress"/>
+                    <Button id="saveBtn" text="Save" visible="false" press="onSavePress"/>
+                    <Button id="cancelBtn" text="Cancel" visible="false" press="onCancelPress"/>
+                    <Button icon="sap-icon://decline" tooltip="Close" press=".onCloseDialog" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <f:SimpleForm id="employeeForm"
+                editable="false"
+                layout="ColumnLayout"
+                columnsM="3"
+                columnsL="4"
+                columnsXL="6"
+                >
+                <f:content>
+                    <core:Title text="Basic Information"/>
+
+                    <Label text="Employee ID"/>
+                    <Text text="{employeeId}"/>
+
+                    <Label text="Name"/>
+                    <Text text="{name_firstName} {name_lastName}"/>
+
+                    <Label text="Phone Number"/>
+                    <Text text="{phoneNumber}"/>
+
+                    <Label text="Status"/>
+                    <ObjectStatus
+                        text="{status}"
+                        state="{ = ${status} === 'ACTIVE' ? 'Success'
+                                 : ${status} === 'INACTIVE' ? 'Warning' : 'Error'}"
+                    />
+
+                    <core:Title text="Profile"/>
+
+                    <Label text="Bio" />
+                    <Text text="{profileDetail/bio}" />
+
+                    <Label text="LinkedIn" />
+                    <Link text="{profileDetail/linkedinUrl}" />
+
+                    <core:Title text="Address"/>
+
+                    <Label text="City"/>
+                    <Text text="{address_City}"/>
+
+                    <Label text="State"/>
+                    <Text text="{address_State}"/>
+
+                    <Label text="Zip Code"/>
+                    <Text text="{address_ZipCode}"/>
+                </f:content>
+
+            </f:SimpleForm>
+        </content>
+       
+            
+    </Dialog>
+
+</core:FragmentDefinition>
