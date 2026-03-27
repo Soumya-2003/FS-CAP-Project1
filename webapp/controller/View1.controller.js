@@ -7,6 +7,10 @@ sap.ui.define([
 
     return Controller.extend("fullstackproject1.controller.View1", {
         onInit() {
+            const oUIModel = new sap.ui.model.json.JSONModel({
+                editMode: false
+            });
+            this.getView().setModel(oUIModel, "ui");
         },
 
         onItemPress: function(oEvent){
@@ -43,29 +47,29 @@ sap.ui.define([
 
         onCancelPress : function () {
 			const oModel = this.getView().getModel();
-            oModel.resetChanges();
+            oModel.resetChanges("employeeUpdate");
             this._setEditMode(false);
 		},
 
         onSavePress : function () {
 			const oModel = this.getView().getModel();
-            oModel.submitChanges({
-                success: () => {
-                    MessageToast.show("Employee updated successfully");
-                    this._setEditMode(false);
-                },
-                error: () => {
-                    MessageToast.show("Update failed");
-                }
-            });
+            oModel.submitBatch("employeeUpdate")
+                  .then(() => {
+                        MessageToast.show("Employee updated successfully");
+                        this._setEditMode(false);
+                  })
+                  .catch((oError) => {
+                        MessageToast.show("Update failed");
+                        console.error(oError);
+                  })
 		},
 
         _setEditMode : function (bEdit) {
-			this.byId("editBtn").setVisible(!bEdit);
-			this.byId("saveBtn").setVisible(bEdit);
-			this.byId("cancelBtn").setVisible(bEdit);
+			this.getView().getModel("ui").setProperty("/editMode", bEdit);
 
-			this.byId("employeeForm").setEditable(bEdit);
+            this.byId("editBtn").setVisible(!bEdit);
+            this.byId("saveBtn").setVisible(bEdit);
+            this.byId("cancelBtn").setVisible(bEdit);
 		}
     });
 });

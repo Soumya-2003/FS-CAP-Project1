@@ -1,11 +1,5 @@
-<mvc:View controllerName="fullstackproject1.controller.View1"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="Employees">
-        <Table items="{/Employee}"
-               itemPress="onItemPress"
-               width="95%"
-               class="sapUiMediumMarginBegin sapUiLargeMarginTop" >
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="fullstackproject1.controller.View1"><Page id="page" title="Employees">
+        <Table items="{/Employee}" itemPress="onItemPress" width="95%" class="sapUiMediumMarginBegin sapUiLargeMarginTop">
             <headerToolbar>
                 <OverflowToolbar>
                     <ToolbarSpacer/>
@@ -22,18 +16,19 @@
                 <Column><Text text="Status"/></Column>
             </columns>
 
-            <items>
-                <ColumnListItem type="Active">
+            <items><ColumnListItem type="Active">
                 <cells>
                     <Text text="{employeeId}"/>
                     <Text text="{= ${name_firstName} + ' ' + ${name_lastName}}"/>
                     <Text text="{department/name}"/>
                     <Text text="{salary}"/>
-                    <ObjectStatus text="{status}" state="{= ${status} === 'ACTIVE' ? 'Success' : 
-                                                            ${status} === 'INACTIVE' ? 'Warning' : 'Error'}" />
+                    <ObjectStatus text="{status}" state="{= ${status} === 'ACTIVE' ? 'Success' :                                                              ${status} === 'INACTIVE' ? 'Warning' : 'Error'}"/>
                 </cells>
                 </ColumnListItem>
             </items>
          </Table>
+    <content>
+    <Button xmlns="sap.m" text="Click Here" id="button1" activeIcon="sap-icon://accept"/>
+    </content>
     </Page>
 </mvc:View>

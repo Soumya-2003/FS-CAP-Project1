@@ -25,6 +25,19 @@
           "odataVersion": "4.0"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "EIS-EmployeeProfile": {
+          "semanticObject": "EIS",
+          "action": "EmployeeProfile",
+          "title": "{{EIS-EmployeeProfile.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -69,7 +82,8 @@
         "settings": {
           "operationMode": "Server",
           "autoExpandSelect": true,
-          "earlyRequests": true
+          "earlyRequests": true,
+          "updateGroupId": "employeeUpdate"
         }
       }
     },
@@ -114,5 +128,9 @@
       "id": "App",
       "async": true
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "fullstackproject1"
   }
 }

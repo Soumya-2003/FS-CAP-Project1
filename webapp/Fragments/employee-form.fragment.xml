@@ -23,7 +23,7 @@
         </customHeader>
         <content>
             <f:SimpleForm id="employeeForm"
-                editable="false"
+                editable="{ui>/editMode}"
                 layout="ColumnLayout"
                 columnsM="3"
                 columnsL="4"
@@ -36,7 +36,7 @@
                     <Text text="{employeeId}"/>
 
                     <Label text="Name"/>
-                    <Text text="{name_firstName} {name_lastName}"/>
+                    <Text text="{name_firstName} {name_lastName}" />
 
                     <Label text="Phone Number"/>
                     <Text text="{phoneNumber}"/>
@@ -46,12 +46,24 @@
                         text="{status}"
                         state="{ = ${status} === 'ACTIVE' ? 'Success'
                                  : ${status} === 'INACTIVE' ? 'Warning' : 'Error'}"
+                        visible="{= !${ui>/editMode} }"
                     />
+                    <Select
+                        visible="{ui>/editMode}"
+                        selectedKey="{status}"
+                        enabled="{= ${status} !== 'TERMINATED' }">
+                        <items>
+                            <core:Item key="ACTIVE" text="Active"/>
+                            <core:Item key="INACTIVE" text="Inactive"/>
+                            <core:Item key="TERMINATED" text="Terminated"/>
+                        </items>
+                    </Select>
 
                     <core:Title text="Profile"/>
 
                     <Label text="Bio" />
-                    <Text text="{profileDetail/bio}" />
+                    <Text text="{profileDetail/bio}" visible="{= !${ui>/editMode} }"/>
+                    <Input value="{profileDetail/bio}" visible="{ui>/editMode}"/>
 
                     <Label text="LinkedIn" />
                     <Link text="{profileDetail/linkedinUrl}" />
@@ -59,13 +71,17 @@
                     <core:Title text="Address"/>
 
                     <Label text="City"/>
-                    <Text text="{address_City}"/>
+                    <Text text="{address_City}" visible="{= !${ui>/editMode} }"/>
+                    <Input value="{address_City}" visible="{ui>/editMode}"/>
+                    
 
                     <Label text="State"/>
-                    <Text text="{address_State}"/>
+                    <Text text="{address_State}" visible="{= !${ui>/editMode} }"/>
+                    <Input value="{address_State}" visible="{ui>/editMode}"/>
 
                     <Label text="Zip Code"/>
-                    <Text text="{address_ZipCode}"/>
+                    <Text text="{address_ZipCode}" visible="{= !${ui>/editMode} }"/>
+                    <Input value="{address_ZipCode}" visible="{ui>/editMode}"/>
                 </f:content>
 
             </f:SimpleForm>
